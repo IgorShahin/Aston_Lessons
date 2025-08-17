@@ -36,21 +36,16 @@ public class MyArrayList<T> implements Iterable<T> {
         return old;
     }
 
-    public boolean addAll(Collection<? extends T> c) {
-        if (c == null || c.isEmpty()) return false;
+    public void addAll(Collection<? extends T> c) {
+        if (c == null || c.isEmpty()) return;
         ensureCapacity(size + c.size());
         for (T e : c) {
             elements[size++] = e;
         }
-        return true;
     }
 
     public int size() {
         return size;
-    }
-
-    public boolean isEmpty() {
-        return size == 0;
     }
 
     private void ensureCapacity(int minCapacity) {
