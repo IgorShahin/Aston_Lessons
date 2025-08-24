@@ -1,8 +1,12 @@
 package task2.collections;
 
-import java.util.*;
 
-public class MyArrayList<T> implements Iterable<T> {
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+public class MyArrayList<E> implements Iterable<E> {
     private static final int DEFAULT_CAPACITY = 10;
 
     private Object[] elements;
@@ -12,22 +16,22 @@ public class MyArrayList<T> implements Iterable<T> {
         this.elements = new Object[DEFAULT_CAPACITY];
     }
 
-    public boolean add(T element) {
+    public boolean add(E element) {
         ensureCapacity(size + 1);
         elements[size++] = element;
         return true;
     }
 
     @SuppressWarnings("unchecked")
-    public T get(int index) {
+    public E get(int index) {
         rangeCheck(index);
-        return (T) elements[index];
+        return (E) elements[index];
     }
 
     @SuppressWarnings("unchecked")
-    public T remove(int index) {
+    public E remove(int index) {
         rangeCheck(index);
-        T old = (T) elements[index];
+        E old = (E) elements[index];
         int tail = size - index - 1;
         if (tail > 0) {
             System.arraycopy(elements, index + 1, elements, index, tail);
@@ -36,10 +40,10 @@ public class MyArrayList<T> implements Iterable<T> {
         return old;
     }
 
-    public void addAll(Collection<? extends T> c) {
+    public void addAll(Collection<? extends E> c) {
         if (c == null || c.isEmpty()) return;
         ensureCapacity(size + c.size());
-        for (T e : c) {
+        for (E e : c) {
             elements[size++] = e;
         }
     }
@@ -62,7 +66,7 @@ public class MyArrayList<T> implements Iterable<T> {
     }
 
     @Override
-    public Iterator<T> iterator() {
+    public Iterator<E> iterator() {
         return new Iterator<>() {
             int cursor = 0;
 
@@ -73,9 +77,9 @@ public class MyArrayList<T> implements Iterable<T> {
 
             @SuppressWarnings("unchecked")
             @Override
-            public T next() {
+            public E next() {
                 if (cursor >= size) throw new NoSuchElementException();
-                return (T) elements[cursor++];
+                return (E) elements[cursor++];
             }
         };
     }
